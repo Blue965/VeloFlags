@@ -1,0 +1,22 @@
+<UserControl x:Class="VeloFlag.Pages.DashboardPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="650">
+    
+    <UserControl.Resources>
+        <LinearGradientBrush x:Key="CategoryBrush" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#1A1A25" Offset="0"/>
+            <GradientStop Color="#15151E" Offset="1"/>
+        </LinearGradientBrush>
+        
+        <DropShadowEffect x:Key="SoftShadow" Color="#000000" BlurRadius="15" ShadowDepth="3" Opacity="0.3"/>
+    </UserControl.Resources>
+
+    <Grid>
+        <WebBrowser x:Name="DashboardBrowser" 
+                   Navigated="DashboardBrowser_Navigated"/>
+    </Grid>
+</UserControl>

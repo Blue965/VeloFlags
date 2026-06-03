@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeloFlag - Roblox FastFlags Manager</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #0a0a0f;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(20, 20, 30, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 0, 85, 0.2);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff0055;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #888;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff0055;
+        }
+
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ff0055, #ff5588);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #888;
+            margin-bottom: 40px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff0055, #ff5588);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 0, 85, 0.3);
+        }
+
+        .features {
+            padding: 80px 0;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 60px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: rgba(30, 30, 40, 0.5);
+            border: 1px solid rgba(255, 0, 85, 0.1);
+            border-radius: 12px;
+            padding: 30px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 0, 85, 0.3);
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #ff0055;
+        }
+
+        .feature-card p {
+            color: #888;
+        }
+
+        .download {
+            padding: 80px 0;
+            background: rgba(20, 20, 30, 0.3);
+        }
+
+        .download h2 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 60px;
+        }
+
+        .download-options {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .download-card {
+            background: rgba(30, 30, 40, 0.5);
+            border: 1px solid rgba(255, 0, 85, 0.1);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            min-width: 300px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .download-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 0, 85, 0.3);
+        }
+
+        .download-card h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .download-card .version {
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        .download-card .size {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .download-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff0055, #ff5588);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .download-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 0, 85, 0.3);
+        }
+
+        .security {
+            padding: 80px 0;
+        }
+
+        .security h2 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 60px;
+        }
+
+        .security-list {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .security-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: rgba(30, 30, 40, 0.3);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            transition: transform 0.3s;
+        }
+
+        .security-item:hover {
+            transform: translateX(10px);
+        }
+
+        .security-item .icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(76, 175, 80, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: #4caf50;
+            font-size: 20px;
+        }
+
+        .security-item p {
+            color: #888;
+        }
+
+        footer {
+            background: rgba(20, 20, 30, 0.8);
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 0, 85, 0.1);
+        }
+
+        footer p {
+            color: #666;
+        }
+
+        footer a {
+            color: #ff0055;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .download-options {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">VeloFlag</a>
+                <div class="nav-links">
+                    <a href="#features">Features</a>
+                    <a href="#download">Download</a>
+                    <a href="#security">Security</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>VeloFlag</h1>
+            <p>The ultimate Roblox FastFlags manager for performance optimization</p>
+            <a href="#download" class="cta-button">Download Now</a>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="container">
+            <h2>Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Performance Boost</h3>
+                    <p>Optimize your Roblox experience with advanced FastFlags configuration</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Easy to Use</h3>
+                    <p>Simple interface with automatic Roblox detection</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Customization</h3>
+                    <p>Modify skybox, fonts, cursors and more</p>
+                </div>
+                <div class="feature-card">
+                    <h3>JSON Editor</h3>
+                    <p>Direct access to ClientAppSettings.json</p>
+                </div>
+                <div class="feature-card">
+                    <h3>DLL Manager</h3>
+                    <p>Manage Roblox DLLs and FastFlags files</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Safe & Secure</h3>
+                    <p>No modifications to Roblox files, only FastFlags</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="download" id="download">
+        <div class="container">
+            <h2>Download</h2>
+            <div class="download-options">
+                <div class="download-card">
+                    <h3>VeloFlag</h3>
+                    <p class="version">v1.0.0</p>
+                    <p class="size">~15 MB</p>
+                    <a href="../VeloFlag.exe" download class="download-button">Download</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="security" id="security">
+        <div class="container">
+            <h2>Security</h2>
+            <div class="security-list">
+                <div class="security-item">
+                    <div class="icon">✓</div>
+                    <p>No malware or viruses</p>
+                </div>
+                <div class="security-item">
+                    <div class="icon">✓</div>
+                    <p>Open source code available</p>
+                </div>
+                <div class="security-item">
+                    <div class="icon">✓</div>
+                    <p>Only modifies FastFlags, not game files</p>
+                </div>
+                <div class="security-item">
+                    <div class="icon">✓</div>
+                    <p>Regular updates and security patches</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 VeloFlag. <a href="https://github.com">GitHub</a></p>
+        </div>
+    </footer>
+</body>
+</html>
